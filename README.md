@@ -112,14 +112,67 @@ DROP COlUMN row_num;
   
 
 
+---------------------------------------------------------------ANALYSIS-----------------------------------------------------------
 
 
 
+1. How many total customers are in your table?
+SELECT COUNT(*) AS TotalCustomers
+FROM bankchurn_staging2;
+
+2.  How many customers exited versus how many stayed?
 
 
+  MY WAY
+SELECT COUNT(*) Exited
+FROM bankchurn_staging2
+WHERE Exited = '0';
 
-                                                                       
+SELECT COUNT(*) Exited
+FROM bankchurn_staging2
+WHERE Exited = '1';
 
+                                                                  RIGHT WAY
+
+SELECT Exited, 
+    COUNT(*) AS customer_count
+FROM bankchurn_staging2
+GROUP BY Exited;
+
+
+3. How many customers are in each country (France, Spain, Germany)?
+SELECT Geography, Count(*) AS 'Customer Count'
+FROM bankchurn_staging2
+GROUP BY Geography;
+
+
+5. What is the average age and average balance of all customers?
+
+   SELECT 
+    ROUND(AVG(Age), 2) AS avg_age,
+    ROUND(AVG(Balance), 2) AS avg_balance
+FROM bankchurn_staging2;
+
+7. How many customers have a zero balance?
+
+  SELECT CustomerId, Surname, Balance
+FROM  bankchurn_staging2
+WHERE balance= 0;
+
+SELECT COUNT(*) AS zero_balance_customers
+FROM bankchurn_staging2
+WHERE Balance = 0;
+
+
+SELECT 
+    CustomerId, 
+    Surname, 
+    Balance,
+    COUNT(*) OVER() AS total_zero_balance_customers
+FROM bankchurn_staging2
+WHERE Balance = 0;
+
+ 
 
 
 
